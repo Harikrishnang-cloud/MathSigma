@@ -1,0 +1,257 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/dashboard">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/topics">
+                            <i class="fas fa-book"></i> Topics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/admin/equations">
+                            <i class="fas fa-square-root-alt"></i> Equations
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Manage Equations</h1>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEquationModal">
+                    <i class="fas fa-plus"></i> Add New Equation
+                </button>
+            </div>
+
+            <!-- Equations Table -->
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Equation</th>
+                            <th>Description</th>
+                            <th>Topic</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% equations.forEach(equation => { %>
+                        <tr>
+                            <td><%= equation.title %></td>
+                            <td>
+                                <div class="equation-preview">
+                                    \[ <%= equation.equation %> \]
+                                </div>
+                            </td>
+                            <td><%= equation.description %></td>
+                            <td><%= equation.topic %></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary edit-equation" data-id="<%= equation.id %>">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger delete-equation" data-id="<%= equation.id %>">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Add Equation Modal -->
+<div class="modal fade" id="addEquationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Equation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/admin/equations" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="equation" class="form-label">Equation (LaTeX)</label>
+                        <textarea class="form-control" id="equation" name="equation" required></textarea>
+                        <div class="equation-preview mt-2">
+                            Preview: <span id="equationPreview"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="topic" class="form-label">Topic</label>
+                        <select class="form-control" id="topic" name="topic" required>
+                            <% topics.forEach(topic => { %>
+                            <option value="<%= topic.id %>"><%= topic.title %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Add Equation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Equation Modal -->
+<div class="modal fade" id="editEquationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Equation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="editEquationForm">
+                <div class="modal-body">
+                    <input type="hidden" id="editEquationId">
+                    <div class="mb-3">
+                        <label for="editTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="editTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editEquation" class="form-label">Equation (LaTeX)</label>
+                        <textarea class="form-control" id="editEquation" required></textarea>
+                        <div class="equation-preview mt-2">
+                            Preview: <span id="editEquationPreview"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="editDescription" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editTopic" class="form-label">Topic</label>
+                        <select class="form-control" id="editTopic" required>
+                            <% topics.forEach(topic => { %>
+                            <option value="<%= topic.id %>"><%= topic.title %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Handle equation preview
+function updateEquationPreview(input, preview) {
+    preview.textContent = input.value;
+    if (window.MathJax) {
+        MathJax.Hub.Queue(['Typeset', MathJax.Hub, preview]);
+    }
+}
+
+document.getElementById('equation').addEventListener('input', function() {
+    updateEquationPreview(this, document.getElementById('equationPreview'));
+});
+
+// Handle edit equation
+document.querySelectorAll('.edit-equation').forEach(button => {
+    button.addEventListener('click', function() {
+        const id = this.dataset.id;
+        // Fetch equation data and populate modal
+        const row = this.closest('tr');
+        document.getElementById('editEquationId').value = id;
+        document.getElementById('editTitle').value = row.cells[0].textContent;
+        document.getElementById('editEquation').value = row.cells[1].querySelector('.equation-preview').textContent.trim();
+        document.getElementById('editDescription').value = row.cells[2].textContent;
+        document.getElementById('editTopic').value = row.cells[3].dataset.topicId;
+        
+        updateEquationPreview(
+            document.getElementById('editEquation'),
+            document.getElementById('editEquationPreview')
+        );
+        
+        new bootstrap.Modal(document.getElementById('editEquationModal')).show();
+    });
+});
+
+// Handle edit form submission
+document.getElementById('editEquationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const id = document.getElementById('editEquationId').value;
+    const data = {
+        title: document.getElementById('editTitle').value,
+        equation: document.getElementById('editEquation').value,
+        description: document.getElementById('editDescription').value,
+        topic: document.getElementById('editTopic').value
+    };
+
+    try {
+        const response = await fetch(`/admin/equations/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+            window.location.reload();
+        }
+    } catch (error) {
+        console.error('Error updating equation:', error);
+    }
+});
+
+// Handle delete equation
+document.querySelectorAll('.delete-equation').forEach(button => {
+    button.addEventListener('click', async function() {
+        if (confirm('Are you sure you want to delete this equation?')) {
+            const id = this.dataset.id;
+            try {
+                const response = await fetch(`/admin/equations/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    window.location.reload();
+                }
+            } catch (error) {
+                console.error('Error deleting equation:', error);
+            }
+        }
+    });
+});
+
+// Initialize MathJax for all equations on the page
+if (window.MathJax) {
+    MathJax.Hub.Queue(['Typeset', MathJax.Hub]);
+}
+</script>
+
+<%- include('../partials/footer') %>

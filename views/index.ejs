@@ -1,0 +1,86 @@
+<header class="hero-section">
+    <div class="container">
+        <h1>Welcome to MathSigma</h1>
+        <p>Explore Mathematics, Computer Science, and Programming with Interactive Learning</p>
+        <div class="topics-scroll-container">
+            <marquee behavior="scroll" direction="left" scrollamount="13">
+                <span class="scroll-topic">Mathematics</span>
+                <span class="scroll-topic">Computer Science</span>
+                <span class="scroll-topic">Programming</span>
+                <span class="scroll-topic">Data Structures</span>
+                <span class="scroll-topic">Algorithms</span>
+                <span class="scroll-topic">Web Development</span>
+                <span class="scroll-topic">Databases</span>
+                <span class="scroll-topic">Statistics</span>
+                <span class="scroll-topic">Probability</span>
+                <span class="scroll-topic">Machine Learning</span>
+                <span class="scroll-topic">Deep Learning</span>
+                <span class="scroll-topic">Natural Language Processing</span>
+                <!-- <span class="scroll-topic">Reinforcement Learning</span> -->
+                <!-- <span class="scroll-topic">Game Development</span> -->
+                <span class="scroll-topic">Virtual Reality</span>
+                <span class="scroll-topic">Augmented Reality</span>
+            </marquee>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section id="topics" class="mb-5">
+        <h2>Featured Topics</h2>
+        <div class="row g-4">
+            <% topics.forEach(topic => { %>
+                <div class="col-md-4 mb-4">
+                    <div class="topic-card">
+                        <i class="<%= topic.icon %> mb-3"></i>
+                        <h3><%= topic.title %></h3>
+                        <p><%= topic.description %></p>
+                        <button class="btn btn-primary">Explore</button>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+
+    <section id="equations" class="mb-5">
+        <h2>Latest Equations</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="topic-card">
+                    <h3>Quadratic Formula</h3>
+                    <div class="equation-content">
+                        <p>\[ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]</p>
+                        <p class="equation-description">Solving quadratic equations of the form ax² + bx + c = 0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="topic-card">
+                    <h3>Euler's Formula</h3>
+                    <div class="equation-content">
+                        <p>\[ e^{ix} = \cos x + i\sin x \]</p>
+                        <p class="equation-description">Fundamental relationship between exponential and trigonometric functions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="js-notes" class="mb-5">
+        <h2>JavaScript Notes</h2>
+        <div class="row">
+            <% jsNotes.forEach(note => { %>
+                <div class="col-md-6 mb-4">
+                    <div class="js-note-card">
+                        <h4><%= note.title %></h4>
+                        <p><%= note.content %></p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary"><%= note.difficulty %></span>
+                            <button class="btn btn-primary btn-sm">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+</main>

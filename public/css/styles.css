@@ -1,0 +1,183 @@
+/* Basic styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+}
+
+/* Navbar */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    color: #6C63FF !important;
+    font-weight: bold;
+}
+
+/* Hero section */
+.hero-section {
+    background: linear-gradient(45deg, 
+        #FF6B6B,
+        #4ECDC4,
+        #FF9A8B,
+        #00B4DB,
+        #8E2DE2,
+        #4A90E2,
+        #FF6B6B
+    );
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: white;
+    padding: 80px 0 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section p {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    font-size: 1.2rem;
+}
+
+.topics-scroll-container {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    border-radius: 8px;
+}
+
+.scroll-topic {
+    display: inline-block;
+    padding: 8px 20px;
+    margin: 0 15px;
+    border-radius: 25px;
+    font-weight: 500;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.scroll-topic:nth-child(1) { background-color: #FF6B6B; }  /* Coral Red */
+.scroll-topic:nth-child(2) { background-color: #4ECDC4; }  /* Turquoise */
+.scroll-topic:nth-child(3) { background-color: #FF9A8B; }  /* Peach */
+.scroll-topic:nth-child(4) { background-color: #00B4DB; }  /* Ocean Blue */
+.scroll-topic:nth-child(5) { background-color: #8E2DE2; }  /* Purple */
+.scroll-topic:nth-child(6) { background-color: #4A90E2; }  /* Sky Blue */
+.scroll-topic:nth-child(7) { background-color: #FF5E62; }  /* Bright Red */
+.scroll-topic:nth-child(8) { background-color: #2ECC71; }  /* Emerald */
+.scroll-topic:nth-child(9) { background-color: #F2994A; }  /* Orange */
+.scroll-topic:nth-child(10) { background-color: #6C5CE7; } /* Royal Purple */
+.scroll-topic:nth-child(11) { background-color: #00B894; } /* Mint */
+.scroll-topic:nth-child(12) { background-color: #FF4B2B; } /* Hot Red */
+.scroll-topic:nth-child(13) { background-color: #A8E6CF; } /* Light Mint */
+.scroll-topic:nth-child(14) { background-color: #3498DB; } /* Blue */
+
+.scroll-topic:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Topic cards */
+.topic-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+}
+
+.topic-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.topic-card i {
+    font-size: 2rem;
+    color: #6C63FF;
+    margin-bottom: 15px;
+}
+
+/* JS Notes */
+.js-note-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.js-note-card h4 {
+    color: #6C63FF;
+    margin-bottom: 15px;
+}
+
+/* Footer */
+.footer {
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #6C63FF;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #5750e6;
+}
+
+/* Section headers */
+section h2 {
+    color: #6C63FF;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50%;
+    height: 3px;
+    background-color: #FF6B6B;
+}
+
+.container{
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
